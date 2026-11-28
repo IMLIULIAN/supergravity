@@ -1,0 +1,17 @@
+{
+  "name": "supergravity",
+  "displayName": "Supergravity",
+  "version": "0.1.0",
+  "description": "Use your paid Google AI Ultra web subscription perks (Colab Pro+, Google Flow, Flow Music, Whisk & Animate, NotebookLM Ultra, Gemini Deep Research) directly from Antigravity via one unified MCP server and safety guardrails.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run supergravity doctor to verify Chrome CDP, Google AI Ultra sign-in, and agent setup",
+    "Prepare a Google Flow video or Whisk remix prompt (dry-run first) using my Ultra web quota",
+    "Run a Python GPU benchmark on Google Colab Pro+ and make sure all sessions are terminated afterwards"
+  ],
+  "author": {
+    "name": "B站IM榴莲 (IMLIULIAN)"
+  },
+  "homepage": "https://github.com/IMLIULIAN/supergravity",
+  "repository": "https://github.com/IMLIULIAN/supergravity"
+}

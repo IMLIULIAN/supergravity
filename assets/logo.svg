@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="sg-ring" x1="36" y1="36" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="sg-core" x1="88" y1="76" x2="168" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <!-- ~12% outer margin baked in for clean square card rendering on light & dark themes -->
+  <circle cx="128" cy="128" r="84" stroke="url(#sg-ring)" stroke-width="14" stroke-linecap="round" stroke-dasharray="395 135"/>
+  <ellipse cx="128" cy="128" rx="92" ry="38" transform="rotate(-28 128 128)" stroke="url(#sg-ring)" stroke-width="10" opacity="0.92"/>
+  <path d="M128 74 L144 112 L182 128 L144 144 L128 182 L112 144 L74 128 L112 112 Z" fill="url(#sg-core)"/>
+  <circle cx="192" cy="76" r="11" fill="#38BDF8"/>
+  <circle cx="66" cy="178" r="8" fill="#EC4899"/>
+</svg>

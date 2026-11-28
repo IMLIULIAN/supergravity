@@ -1,0 +1,12 @@
+{
+  "colab-idle-guard": {
+    "enabled": false,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "supergravity colab check-idle --hook",
+        "timeout": 5
+      }
+    ]
+  }
+}

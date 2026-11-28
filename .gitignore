@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Supergravity local runtime & secrets (NEVER commit)
+.supergravity/
+chrome-profile*/
+outputs/
+logs/
+*.pid
+*.lock
+*.cookies
+*.sqlite
+*.db
+
+# OS / IDE / Local dev logs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+welldown.md

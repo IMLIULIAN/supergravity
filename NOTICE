@@ -1,0 +1,23 @@
+Supergravity by ZeroZoneX
+Copyright 2026 B站IM榴莲 (IMLIULIAN)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Third-Party Ecosystem & Upstream Tool Attribution:
+Supergravity orchestrates and integrates with the following independent open-source
+projects when installed by the user, without bundling their source code:
+- Google Colab MCP Server (`colab-mcp`, https://github.com/googlecolab/colab-mcp, Apache-2.0)
+- NotebookLM MCP CLI (`notebooklm-mcp-cli` / `nlm`, MIT)
+- Playwright for Python (https://github.com/microsoft/playwright-python, Apache-2.0)
+- Model Context Protocol Python SDK (`mcp`, https://github.com/modelcontextprotocol/python-sdk, MIT)
+
+Non-Affiliation Notice:
+Supergravity is an independent open-source project by B站IM榴莲 (IMLIULIAN / ZeroZoneX)
+and is not affiliated with, sponsored by, or endorsed by Google LLC, Anthropic PBC,
+or OpenAI, Inc. All product names, trademarks, and registered trademarks (including
+Google AI Ultra, Google Colab, Google Flow, Whisk, NotebookLM, Gemini, Antigravity,
+Claude Code, and OpenAI Codex) are the property of their respective owners.

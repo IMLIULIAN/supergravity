@@ -1,0 +1,12 @@
+{
+  "name": "supergravity",
+  "version": "0.1.0",
+  "description": "Unified MCP server and shared skills for Google AI Ultra web perks (Colab Pro+, Flow, Flow Music, Whisk, NotebookLM, Gemini Deep Research).",
+  "contextFileName": "rules/AGENTS.md",
+  "mcpServers": {
+    "supergravity": {
+      "command": "supergravity-mcp",
+      "args": []
+    }
+  }
+}

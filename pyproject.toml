@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "supergravity"
+version = "0.1.0"
+description = "Bring your paid web AI subscription perks (Google AI Ultra: Colab Pro+, Flow, Flow Music, Whisk, NotebookLM, Gemini Deep Research) into Antigravity, Claude Code, Gemini CLI, and OpenAI Codex via one unified MCP server and shared skills."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "B站IM榴莲 (IMLIULIAN)" },
+]
+keywords = [
+  "supergravity",
+  "zerozonex",
+  "mcp",
+  "agent-plugin",
+  "antigravity",
+  "claude-code",
+  "gemini-cli",
+  "codex",
+  "google-ai-ultra",
+  "google-colab",
+  "google-flow",
+  "whisk",
+  "notebooklm",
+  "deep-research",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "mcp>=1.2.0",
+  "playwright>=1.49.0",
+  "pydantic>=2.0.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+supergravity = "supergravity.cli:main"
+supergravity-mcp = "supergravity.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/IMLIULIAN/supergravity"
+Repository = "https://github.com/IMLIULIAN/supergravity"
+Issues = "https://github.com/IMLIULIAN/supergravity/issues"
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "/.venv",
+  "/.pytest_cache",
+  "/dist",
+  "/build",
+  "/welldown.md",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/supergravity"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"plugin.json" = "supergravity/_bundle/plugin.json"
+"mcp_config.json" = "supergravity/_bundle/mcp_config.json"
+"hooks.json" = "supergravity/_bundle/hooks.json"
+"gemini-extension.json" = "supergravity/_bundle/gemini-extension.json"
+".mcp.json" = "supergravity/_bundle/.mcp.json"
+".claude-plugin" = "supergravity/_bundle/.claude-plugin"
+"hooks" = "supergravity/_bundle/hooks"
+"rules" = "supergravity/_bundle/rules"
+"skills" = "supergravity/_bundle/skills"
+"assets" = "supergravity/_bundle/assets"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,18 @@
+{
+  "name": "supergravity",
+  "owner": {
+    "name": "B站IM榴莲 (IMLIULIAN)"
+  },
+  "metadata": {
+    "description": "Supergravity plugin marketplace for web AI subscription perks (Google AI Ultra & extensible web providers)."
+  },
+  "plugins": [
+    {
+      "name": "supergravity",
+      "source": "./",
+      "description": "Use Google AI Ultra web perks (Colab Pro+, Flow, Flow Music, Whisk & Animate, NotebookLM, Gemini Deep Research) via one unified MCP server and safety guardrails.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

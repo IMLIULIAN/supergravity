@@ -1,0 +1,20 @@
+{
+  "name": "supergravity",
+  "version": "0.1.0",
+  "description": "Unified MCP server and shared skills bringing Google AI Ultra web perks (Colab Pro+, Flow, Flow Music, Whisk, NotebookLM, Gemini Deep Research) into Claude Code.",
+  "author": {
+    "name": "B站IM榴莲 (IMLIULIAN)"
+  },
+  "homepage": "https://github.com/IMLIULIAN/supergravity",
+  "repository": "https://github.com/IMLIULIAN/supergravity",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "google-ai-ultra",
+    "colab",
+    "google-flow",
+    "whisk",
+    "notebooklm",
+    "deep-research"
+  ]
+}

@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          uv venv --python ${{ matrix.python-version }}
+          uv pip install -e ".[dev]"
+
+      - name: Run unit & integrity tests
+        run: uv run pytest -v
+
+      - name: Build wheel and sdist
+        run: uv build
+
+      - name: Verify wheel & sdist packaging hygiene
+        run: |
+          uv run python -c "
+          import tarfile, zipfile
+          from pathlib import Path
+          whls = list(Path('dist').glob('*.whl'))
+          sdists = list(Path('dist').glob('*.tar.gz'))
+          assert len(whls) == 1 and len(sdists) == 1, (whls, sdists)
+          with zipfile.ZipFile(whls[0]) as zf:
+              names = zf.namelist()
+              assert any(n.endswith('_bundle/plugin.json') for n in names), 'Missing bundled plugin.json'
+              assert any(n.endswith('_bundle/skills/google-colab/SKILL.md') for n in names), 'Missing bundled skills'
+              assert not any('welldown.md' in n for n in names), 'welldown.md leaked into wheel'
+          with tarfile.open(sdists[0], 'r:gz') as tf:
+              snames = tf.getnames()
+              assert any(n.endswith('/plugin.json') for n in snames), 'Missing plugin.json in sdist'
+              assert not any('welldown.md' in n for n in snames), 'welldown.md leaked into sdist'
+          print(f'Verified wheel ({len(names)} files) and sdist ({len(snames)} files) OK')
+          "
