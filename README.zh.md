@@ -33,7 +33,10 @@ Supergravity 将仅限网页端使用的订阅权益（v0.1 首发覆盖 **Googl
 
 ```bash
 # 1. 在独立工具环境中安装 Supergravity CLI 与统一 MCP 服务
-uv tool install git+https://github.com/IMLIULIAN/supergravity.git
+# 从 PyPI 安装（推荐；国内可加清华源 -i https://pypi.tuna.tsinghua.edu.cn/simple）：
+uv tool install supergravity-mcp
+# 或直接从 GitHub 安装：
+# uv tool install git+https://github.com/IMLIULIAN/supergravity.git
 # 若命令行暂未找到 `supergravity`，运行 `uv tool update-shell` 后重开终端。
 
 # （可选）一并安装 Colab Pro+ 与 NotebookLM 上游辅助工具：
@@ -46,6 +49,8 @@ supergravity install
 supergravity login
 supergravity doctor
 ```
+
+> **通用 MCP 客户端直连（`uvx`）**：其他支持标准 stdio MCP 的客户端（Cursor、Windsurf、Claude Desktop、Cline 等）也可直接配置 `"command": "uvx", "args": ["supergravity-mcp"]`。
 
 > **跨平台零硬编码（Windows / macOS / Linux）**：配置、登录 Profile、日志、锁文件与导出产物默认全部集中在 `~/.supergravity/`，不污染业务项目目录。支持 `--profile work` 或 `SUPERGRAVITY_PROFILE_DIR` 随时切换或复用已有登录态。
 

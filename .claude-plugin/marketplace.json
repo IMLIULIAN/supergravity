@@ -11,7 +11,7 @@
       "name": "supergravity",
       "source": "./",
       "description": "Use Google AI Ultra web perks (Colab Pro+, Flow, Flow Music, Whisk & Animate, NotebookLM, Gemini Deep Research) via one unified MCP server and safety guardrails.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity"
     }
   ]

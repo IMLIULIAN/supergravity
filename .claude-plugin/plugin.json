@@ -1,6 +1,6 @@
 {
   "name": "supergravity",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unified MCP server and shared skills bringing Google AI Ultra web perks (Colab Pro+, Flow, Flow Music, Whisk, NotebookLM, Gemini Deep Research) into Claude Code.",
   "author": {
     "name": "B站IM榴莲 (IMLIULIAN)"

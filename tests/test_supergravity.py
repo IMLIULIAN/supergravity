@@ -165,12 +165,31 @@ def test_version_consistency_across_all_manifests() -> None:
     from supergravity import __version__
 
     pyproject = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert pyproject["project"]["name"] == "supergravity-mcp"
     assert pyproject["project"]["version"] == __version__
     assert json.loads((REPO_ROOT / "plugin.json").read_text(encoding="utf-8"))["version"] == __version__
     assert json.loads((REPO_ROOT / "gemini-extension.json").read_text(encoding="utf-8"))["version"] == __version__
     assert json.loads((REPO_ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"] == __version__
     mkt = json.loads((REPO_ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     assert mkt["plugins"][0]["version"] == __version__
+
+    srv = json.loads((REPO_ROOT / "server.json").read_text(encoding="utf-8"))
+    assert srv["$schema"].endswith("/server.schema.json")
+    assert re.match(r"^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$", srv["name"])
+    assert 1 <= len(srv["description"]) <= 100
+    assert srv["version"] == __version__
+    pkg = srv["packages"][0]
+    assert pkg["registryType"] == "pypi"
+    assert pkg["identifier"] == pyproject["project"]["name"]
+    assert pkg["version"] == __version__
+    assert pkg["transport"]["type"] == "stdio"
+
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"mcp-name: {srv['name']}" in readme
+
+    glama = json.loads((REPO_ROOT / "glama.json").read_text(encoding="utf-8"))
+    assert glama["$schema"] == "https://glama.ai/mcp/schemas/server.json"
+    assert isinstance(glama["maintainers"], list) and len(glama["maintainers"]) >= 1
 
 
 def test_colab_shadow_dom_scripts_traverse_root_shadow_root() -> None:

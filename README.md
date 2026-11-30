@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.IMLIULIAN/supergravity -->
 <p align="right">
   <a href="README.zh.md">简体中文</a> | <strong>English</strong>
 </p>
@@ -33,7 +34,10 @@ Prerequisites: Python 3.11+ (managed automatically by [`uv`](https://docs.astral
 
 ```bash
 # 1. Install Supergravity CLI + unified MCP server in an isolated tool environment
-uv tool install git+https://github.com/IMLIULIAN/supergravity.git
+# From PyPI (recommended):
+uv tool install supergravity-mcp
+# Or directly from GitHub:
+# uv tool install git+https://github.com/IMLIULIAN/supergravity.git
 # If `supergravity` is not yet on your PATH, run `uv tool update-shell` and reopen your terminal.
 
 # (Optional) Also install upstream helpers for Colab Pro+ & NotebookLM:
@@ -46,6 +50,8 @@ supergravity install
 supergravity login
 supergravity doctor
 ```
+
+> **Quick stdio MCP config (`uvx`)**: Any standard MCP client (Cursor, Windsurf, Claude Desktop, Cline, etc.) can also run the server directly with `"command": "uvx", "args": ["supergravity-mcp"]`.
 
 > **Windows / macOS / Linux**: Everything lives in `~/.supergravity/` by default (no hardcoded paths, no credentials in your project directories). You can switch accounts anytime with `--profile work` or `SUPERGRAVITY_PROFILE_DIR`.
 

@@ -1,7 +1,7 @@
 {
   "name": "supergravity",
   "displayName": "Supergravity",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Use your paid Google AI Ultra web subscription perks (Colab Pro+, Google Flow, Flow Music, Whisk & Animate, NotebookLM Ultra, Gemini Deep Research) directly from Antigravity via one unified MCP server and safety guardrails.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

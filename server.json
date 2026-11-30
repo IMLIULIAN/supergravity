@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.IMLIULIAN/supergravity",
+  "title": "Supergravity (Google AI Ultra Web Perks)",
+  "description": "Use paid Google AI Ultra web perks (Colab, Flow, Whisk, NotebookLM, Deep Research) via MCP.",
+  "version": "0.1.1",
+  "websiteUrl": "https://github.com/IMLIULIAN/supergravity",
+  "repository": {
+    "url": "https://github.com/IMLIULIAN/supergravity",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/IMLIULIAN/supergravity/main/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "supergravity-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

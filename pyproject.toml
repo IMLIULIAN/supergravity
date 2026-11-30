@@ -3,8 +3,8 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "supergravity"
-version = "0.1.0"
+name = "supergravity-mcp"
+version = "0.1.1"
 description = "Bring your paid web AI subscription perks (Google AI Ultra: Colab Pro+, Flow, Flow Music, Whisk, NotebookLM, Gemini Deep Research) into Antigravity, Claude Code, Gemini CLI, and OpenAI Codex via one unified MCP server and shared skills."
 readme = "README.md"
 license = { text = "Apache-2.0" }

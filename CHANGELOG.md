@@ -5,6 +5,15 @@ All notable changes to **Supergravity** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-11-29
+
+### Added
+- **PyPI & Official MCP Registry Publishing**:
+  - Renamed PyPI distribution package to `supergravity-mcp` (CLI entry points `supergravity` and `supergravity-mcp` unchanged) so users can install via `uv tool install supergravity-mcp` or run directly via `uvx supergravity-mcp`.
+  - Added Official MCP Registry manifest (`server.json`, schema `2025-12-11`, `io.github.IMLIULIAN/supergravity`) and PyPI ownership marker in `README.md`.
+  - Added `glama.json` for Glama MCP directory ownership claiming and indexing.
+  - Added token-free OIDC release workflow (`.github/workflows/publish.yml`) publishing automatically to both PyPI (Trusted Publishing) and the Official MCP Registry (`mcp-publisher login github-oidc`) on GitHub Release.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
